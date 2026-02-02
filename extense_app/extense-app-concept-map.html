@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extense App - Concept Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            background: #f7fafc;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+        
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .node {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .node:hover {
+            filter: brightness(1.1);
+        }
+        
+        .node-rect {
+            transition: all 0.3s ease;
+        }
+        
+        .node:hover .node-rect {
+            stroke-width: 3;
+        }
+        
+        .main-node {
+            fill: #667eea;
+        }
+        
+        .activity-node {
+            fill: #48bb78;
+        }
+        
+        .feature-node {
+            fill: #ed8936;
+        }
+        
+        .component-node {
+            fill: #4299e1;
+        }
+        
+        .data-node {
+            fill: #9f7aea;
+        }
+        
+        .node-text {
+            fill: white;
+            font-size: 14px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+        
+        .node-subtext {
+            fill: rgba(255,255,255,0.9);
+            font-size: 11px;
+            pointer-events: none;
+        }
+        
+        .connection {
+            stroke: #cbd5e0;
+            stroke-width: 2;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+        
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        
+        .info-panel {
+            margin-top: 30px;
+            padding: 20px;
+            background: #edf2f7;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-panel h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .info-panel p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .tech-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .tech-item h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .tech-item p {
+            color: #718096;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Extense App</h1>
+        <p class="subtitle">Personal Finance Management - Android Application Architecture</p>
+        
+        <div class="map-container">
+            <svg id="conceptMap" viewBox="0 0 1200 650">
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <polygon points="0 0, 10 3, 0 6" fill="#cbd5e0" />
+                    </marker>
+                </defs>
+                
+                <!-- Connections -->
+                <path class="connection" d="M 600 100 L 300 200" />
+                <path class="connection" d="M 600 100 L 600 200" />
+                <path class="connection" d="M 600 100 L 900 200" />
+                
+                <path class="connection" d="M 300 250 L 150 350" />
+                <path class="connection" d="M 300 250 L 300 350" />
+                <path class="connection" d="M 300 250 L 450 350" />
+                
+                <path class="connection" d="M 600 250 L 500 350" />
+                <path class="connection" d="M 600 250 L 700 350" />
+                
+                <path class="connection" d="M 900 250 L 800 350" />
+                <path class="connection" d="M 900 250 L 900 350" />
+                <path class="connection" d="M 900 250 L 1000 350" />
+                
+                <!-- Data Flow -->
+                <path class="connection" d="M 500 400 L 450 500" style="stroke-dasharray: 5,5;" />
+                <path class="connection" d="M 700 400 L 750 500" style="stroke-dasharray: 5,5;" />
+                
+                <!-- Main Node -->
+                <g class="node" onclick="showInfo('main')">
+                    <rect class="node-rect main-node" x="500" y="50" width="200" height="80" rx="10" stroke="#5a67d8" stroke-width="2"/>
+                    <text class="node-text" x="600" y="85" text-anchor="middle">Extense App</text>
+                    <text class="node-subtext" x="600" y="105" text-anchor="middle">Android Finance Tracker</text>
+                </g>
+                
+                <!-- Activity Nodes -->
+                <g class="node" onclick="showInfo('mainactivity')">
+                    <rect class="node-rect activity-node" x="200" y="200" width="200" height="80" rx="10" stroke="#38a169" stroke-width="2"/>
+                    <text class="node-text" x="300" y="235" text-anchor="middle">MainActivity</text>
+                    <text class="node-subtext" x="300" y="255" text-anchor="middle">Dashboard & Overview</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('addtransaction')">
+                    <rect class="node-rect activity-node" x="500" y="200" width="200" height="80" rx="10" stroke="#38a169" stroke-width="2"/>
+                    <text class="node-text" x="600" y="235" text-anchor="middle">AddTransaction</text>
+                    <text class="node-subtext" x="600" y="255" text-anchor="middle">Income/Expense Entry</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('rapport')">
+                    <rect class="node-rect activity-node" x="800" y="200" width="200" height="80" rx="10" stroke="#38a169" stroke-width="2"/>
+                    <text class="node-text" x="900" y="235" text-anchor="middle">Rapport</text>
+                    <text class="node-subtext" x="900" y="255" text-anchor="middle">Reports & Analytics</text>
+                </g>
+                
+                <!-- Feature Nodes under MainActivity -->
+                <g class="node" onclick="showInfo('balance')">
+                    <rect class="node-rect feature-node" x="50" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="150" y="380" text-anchor="middle">💵 Balance Tracking</text>
+                    <text class="node-subtext" x="150" y="400" text-anchor="middle">Current balance display</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('budget')">
+                    <rect class="node-rect feature-node" x="200" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="300" y="380" text-anchor="middle">📊 Budget Management</text>
+                    <text class="node-subtext" x="300" y="400" text-anchor="middle">Monthly budget limits</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('alerts')">
+                    <rect class="node-rect feature-node" x="350" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="450" y="380" text-anchor="middle">🚨 Smart Alerts</text>
+                    <text class="node-subtext" x="450" y="400" text-anchor="middle">Budget warnings & alerts</text>
+                </g>
+                
+                <!-- Feature Nodes under AddTransaction -->
+                <g class="node" onclick="showInfo('income')">
+                    <rect class="node-rect component-node" x="400" y="350" width="200" height="70" rx="10" stroke="#3182ce" stroke-width="2"/>
+                    <text class="node-text" x="500" y="380" text-anchor="middle">💰 Income Entry</text>
+                    <text class="node-subtext" x="500" y="400" text-anchor="middle">Add income transactions</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('expense')">
+                    <rect class="node-rect component-node" x="600" y="350" width="200" height="70" rx="10" stroke="#3182ce" stroke-width="2"/>
+                    <text class="node-text" x="700" y="380" text-anchor="middle">💸 Expense Entry</text>
+                    <text class="node-subtext" x="700" y="400" text-anchor="middle">Record expenses</text>
+                </g>
+                
+                <!-- Feature Nodes under Rapport -->
+                <g class="node" onclick="showInfo('goal')">
+                    <rect class="node-rect feature-node" x="700" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="800" y="380" text-anchor="middle">🎯 Goal Setting</text>
+                    <text class="node-subtext" x="800" y="400" text-anchor="middle">Financial goals tracker</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('visualization')">
+                    <rect class="node-rect feature-node" x="800" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="900" y="380" text-anchor="middle">📈 Visualizations</text>
+                    <text class="node-subtext" x="900" y="400" text-anchor="middle">Charts & reports</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('progress')">
+                    <rect class="node-rect feature-node" x="900" y="350" width="200" height="70" rx="10" stroke="#dd6b20" stroke-width="2"/>
+                    <text class="node-text" x="1000" y="380" text-anchor="middle">📊 Progress Tracking</text>
+                    <text class="node-subtext" x="1000" y="400" text-anchor="middle">Goal progress %</text>
+                </g>
+                
+                <!-- Data Layer -->
+                <g class="node" onclick="showInfo('data')">
+                    <rect class="node-rect data-node" x="350" y="500" width="200" height="70" rx="10" stroke="#805ad5" stroke-width="2"/>
+                    <text class="node-text" x="450" y="530" text-anchor="middle">💾 Data Layer</text>
+                    <text class="node-subtext" x="450" y="550" text-anchor="middle">State management</text>
+                </g>
+                
+                <g class="node" onclick="showInfo('ui')">
+                    <rect class="node-rect data-node" x="650" y="500" width="200" height="70" rx="10" stroke="#805ad5" stroke-width="2"/>
+                    <text class="node-text" x="750" y="530" text-anchor="middle">🎨 UI Components</text>
+                    <text class="node-subtext" x="750" y="550" text-anchor="middle">Material Design</text>
+                </g>
+            </svg>
+            
+            <div class="legend">
+                <div class="legend-title">Legend</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #667eea;"></div>
+                    <span>Main App</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #48bb78;"></div>
+                    <span>Activities</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ed8936;"></div>
+                    <span>Features</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4299e1;"></div>
+                    <span>Components</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #9f7aea;"></div>
+                    <span>Infrastructure</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-panel" id="infoPanel">
+            <h3>📱 About Extense App</h3>
+            <p>A personal finance management application built with Kotlin for Android. Track your income, expenses, set budgets, and achieve your financial goals with smart alerts and visual reports.</p>
+        </div>
+        
+        <div class="tech-stack">
+            <div class="tech-item">
+                <h4>🔧 Language</h4>
+                <p>Kotlin</p>
+            </div>
+            <div class="tech-item">
+                <h4>📱 Platform</h4>
+                <p>Android (Material Design)</p>
+            </div>
+            <div class="tech-item">
+                <h4>🏗️ Architecture</h4>
+                <p>Activity-based MVC</p>
+            </div>
+            <div class="tech-item">
+                <h4>🎨 UI Framework</h4>
+                <p>Material Components</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const infoContent = {
+            main: {
+                title: "💰 Extense App",
+                description: "A comprehensive personal finance management application for Android. The app helps users track their income and expenses, manage monthly budgets, set financial goals, and receive smart alerts when spending approaches budget limits. Built with Kotlin and Material Design for a modern, intuitive experience."
+            },
+            mainactivity: {
+                title: "📊 MainActivity - Dashboard",
+                description: "The main dashboard displays balance (300 dt initial), monthly budget (400 dt/mois), and total expenses. Features include: real-time balance updates, budget modification dialog, goal progress tracking with percentage display, color-coded alerts (green for good, orange for warning, red for budget exceeded), and navigation to other activities."
+            },
+            addtransaction: {
+                title: "➕ Add Transaction",
+                description: "Transaction entry screen with validation. Users can add income or expense transactions by entering an amount and selecting the type using checkboxes. Features input validation, mutual exclusion between income/expense selection, and returns data to MainActivity using ActivityResultContracts."
+            },
+            rapport: {
+                title: "📈 Rapport - Reports & Analytics",
+                description: "Displays financial reports and analytics. Receives balance, expense, and budget data from MainActivity to show spending patterns, budget utilization, and goal progress visualizations."
+            },
+            balance: {
+                title: "💵 Balance Tracking",
+                description: "Displays current account balance with real-time updates. Shows remaining amount for financial goals when set. Balance changes based on income (increases) and expenses (decreases)."
+            },
+            budget: {
+                title: "📊 Budget Management",
+                description: "Monthly budget system with editable limits. Users can tap the budget display to modify their monthly spending limit through a dialog. Helps users stay within their financial constraints."
+            },
+            alerts: {
+                title: "🚨 Smart Alert System",
+                description: "Three-tier alert system: 🚨 Red alert when budget exceeded, ⚠️ Orange warning when <20% budget remains, 👍 Blue confirmation when spending is healthy. Displays remaining budget and overspending amounts."
+            },
+            income: {
+                title: "💰 Income Entry",
+                description: "Add income transactions that increase the account balance. Uses checkbox selection with validation to ensure valid amount entry. Updates balance and goal progress upon confirmation."
+            },
+            expense: {
+                title: "💸 Expense Entry",
+                description: "Record expense transactions that decrease balance and increase monthly expense total. Triggers budget alerts based on spending level. Helps track spending against monthly budget."
+            },
+            goal: {
+                title: "🎯 Financial Goal Setting",
+                description: "Goal activity allows users to set financial targets with a name and target amount. The MainActivity displays goal progress as a percentage of current balance vs. goal amount, with emoji indicators showing progress toward the goal."
+            },
+            visualization: {
+                title: "📈 Data Visualization",
+                description: "Visual reports showing spending patterns and budget utilization. Helps users understand their financial behavior through charts and graphs."
+            },
+            progress: {
+                title: "📊 Progress Tracking",
+                description: "Displays goal achievement progress as a percentage. Shows how close the user is to reaching their financial goals. Updates dynamically with balance changes, capped at 100%."
+            },
+            data: {
+                title: "💾 Data Layer",
+                description: "State management using variables: balance (starting 300 dt), budget (400 dt/mois), expense (0 dt initially), goalName and goalAmount. Data persists during app session using ActivityResultContracts for inter-activity communication."
+            },
+            ui: {
+                title: "🎨 UI Components",
+                description: "Material Design components including MaterialButton, TextInputEditText, TextView, CheckBox, and AlertDialog. Uses color-coded feedback (green #4CAF50, orange #FF9800, red #F44336, blue #2196F3) for user guidance."
+            }
+        };
+        
+        function showInfo(key) {
+            const panel = document.getElementById('infoPanel');
+            const info = infoContent[key];
+            panel.innerHTML = `
+                <h3>${info.title}</h3>
+                <p>${info.description}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
